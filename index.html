@@ -275,7 +275,6 @@ h4 { color: var(--deep); font-size: 17px; line-height: 1.5; }
     <div class="wrap">
       <div>
         <h2>함께 이야기 나누고 싶습니다</h2>
-        <p>면접 제안과 채용 문의를 기다립니다. </p>
         <p class="email"><a class="link" href="mailto:jubileehj@gmail.com">jubileehj@gmail.com</a><button class="copy" type="button" id="copy-email" aria-live="polite" aria-label="이메일 주소 복사">복사</button></p>
       </div>
       <a class="btn" href="mailto:jubileehj@gmail.com?subject=%EB%A9%B4%EC%A0%91%20%EC%A0%9C%EC%95%88">면접 제안하기</a>
@@ -283,6 +282,20 @@ h4 { color: var(--deep); font-size: 17px; line-height: 1.5; }
   </section>
 </main>
 <script>
+// 메뉴를 눌러도 주소에 #work 등이 붙지 않게 하고 위치만 이동
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    if (target.id === 'top') window.scrollTo(0, 0);
+    else target.scrollIntoView();
+    target.setAttribute('tabindex', '-1');
+    target.style.outline = 'none';
+    target.focus({ preventScroll: true });
+  });
+});
 const copyButton = document.getElementById('copy-email');
 copyButton.addEventListener('click', async () => {
   const email = 'jubileehj@gmail.com';
